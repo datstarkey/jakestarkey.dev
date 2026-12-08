@@ -33,6 +33,7 @@ function pointerAngle(e: PointerEvent, el: HTMLElement) {
 export default function Dial() {
   const [index, setIndex] = useState(0)
   const knob = useRef<HTMLDivElement>(null)
+  const dialEl = useRef<HTMLDivElement>(null)
   const angle = useRef(DETENTS[0])
   const velocity = useRef(0)
   const target = useRef(DETENTS[0])
@@ -95,6 +96,64 @@ export default function Dial() {
     document.documentElement.dataset.lens = lenses[index].id
   }, [index])
 
+  useEffect(() => {
+    const el = dialEl.current
+    const section = el?.closest('section')
+    if (!el || !section) return
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const smooth = (x: number) => x * x * (3 - 2 * x)
+    const detentSpace = (p: number) => {
+      if (p < 0.18) return 0
+      if (p < 0.42) return smooth((p - 0.18) / 0.24)
+      if (p < 0.58) return 1
+      if (p < 0.82) return 1 + smooth((p - 0.58) / 0.24)
+      return 2
+    }
+    const progress = () => {
+      if (desktop.matches) {
+        const r = section.getBoundingClientRect()
+        const range = r.height - window.innerHeight
+        return range > 0 ? clamp(-r.top / range, 0, 1) : 0
+      }
+      const r = el.getBoundingClientRect()
+      const centre = r.top + r.height / 2
+      return clamp((window.innerHeight * 0.85 - centre) / (window.innerHeight * 0.6), 0, 1)
+    }
+    let raf = 0
+    let idle = 0
+    let lastT = detentSpace(progress())
+    const update = () => {
+      raf = 0
+      if (drag.current) return
+      const t = detentSpace(progress())
+      if (t === lastT) return
+      lastT = t
+      settle(DETENTS[0] + t * (DETENTS[1] - DETENTS[0]))
+      window.clearTimeout(idle)
+      if (t % 1 !== 0) idle = window.setTimeout(() => settle(DETENTS[Math.round(t)]), 160)
+      const i = Math.round(t)
+      setIndex((prev) => {
+        if (prev !== i) navigator.vibrate?.(8)
+        return i
+      })
+    }
+    if (lastT !== 0) {
+      settle(DETENTS[0] + lastT * (DETENTS[1] - DETENTS[0]))
+      setIndex(Math.round(lastT))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(idle)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [settle])
+
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     cancelAnimationFrame(frame.current)
     velocity.current = 0
@@ -142,7 +201,7 @@ export default function Dial() {
 
   return (
     <div className={styles.instrument}>
-      <div className={styles.dial}>
+      <div ref={dialEl} className={styles.dial}>
         <svg className={styles.ticks} viewBox="-118 -118 236 236" aria-hidden="true">
           {Array.from({ length: 33 }, (_, n) => {
             const a = MIN + (n * (MAX - MIN)) / 32
