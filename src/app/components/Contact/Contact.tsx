@@ -1,116 +1,63 @@
-import { Github, Mail, MapPin, ExternalLink } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { links } from '@/data/profile'
 
-function SectionLabel({ num, label }: { num: string; label: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-16">
-      <span className="font-mono text-[11px] text-accent tracking-[0.1em]">{num}</span>
-      <span className="font-mono text-[11px] text-ink-3 tracking-[0.12em] uppercase">
-        <span className="text-line mr-2">——</span>
-        {label}
-      </span>
-    </div>
-  )
-}
-
-const CONTACT_ITEMS = [
-  {
-    label: 'Email',
-    value: 'jakestarkey@gmail.com',
-    href: 'mailto:jakestarkey@gmail.com',
-    Icon: Mail,
-    external: false,
-  },
-  {
-    label: 'GitHub',
-    value: 'github.com/datstarkey',
-    href: 'https://github.com/datstarkey',
-    Icon: Github,
-    external: true,
-  },
-  {
-    label: 'Location',
-    value: 'North West, UK',
-    href: null,
-    Icon: MapPin,
-    external: false,
-  },
+const OUTPUTS = [
+  { label: 'Email', value: links.email, href: links.mailto, external: false },
+  { label: 'Company', value: 'starkeydigital.com', href: links.starkeyDigital, external: true },
+  { label: 'Code', value: 'github.com/datstarkey', href: links.github, external: true },
 ]
 
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="py-32 pb-40"
-      style={{ borderTop: '1px solid #131420' }}
-    >
-      <div className="max-w-[1200px] mx-auto px-8">
-        <SectionLabel num="03" label="Contact" />
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          {/* Left: copy + primary CTA */}
-          <div>
-            <h2
-              className="font-display font-bold text-ink leading-[1.1] mb-6"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}
-            >
-              Let&apos;s build
-              <br />
-              <em className="not-italic text-accent font-normal">something great.</em>
-            </h2>
-
-            <p className="font-sans font-light text-ink-2 leading-[1.85] mb-10">
-              Open to platform engineering and full stack development roles, freelance projects,
-              and interesting conversations. Reach out below, or head straight to GitHub to
-              see what I&apos;ve been shipping.
-            </p>
-
-            {/* Primary GitHub CTA */}
-            <a
-              href="https://github.com/datstarkey"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-bg bg-accent px-6 py-3 transition-opacity duration-200 hover:opacity-85"
-            >
-              <Github size={14} />
-              View all work on GitHub
-              <ExternalLink size={11} />
-            </a>
-          </div>
-
-          {/* Right: contact details */}
-          <div style={{ border: '1px solid #1c1d2a' }}>
-            {CONTACT_ITEMS.map(({ label, value, href, Icon, external }, i) => (
-              <div
-                key={label}
-                className="flex items-center justify-between px-6 py-5"
-                style={
-                  i < CONTACT_ITEMS.length - 1 ? { borderBottom: '1px solid #131420' } : {}
-                }
-              >
-                <div className="flex items-center gap-2.5">
-                  <Icon size={12} className="text-accent shrink-0" />
-                  <span className="font-mono text-[11px] text-ink-3 uppercase tracking-[0.1em]">
-                    {label}
-                  </span>
-                </div>
-
-                {href ? (
-                  <a
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noopener noreferrer' : undefined}
-                    className="font-mono text-[0.8125rem] text-ink-2 hover:text-accent transition-colors duration-150"
-                  >
-                    {value}
-                  </a>
-                ) : (
-                  <span className="font-mono text-[0.8125rem] text-ink-2">{value}</span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+    <section id="contact" className="py-24 lg:py-36">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <h2 className="expanded font-extrabold uppercase leading-[0.92] tracking-[-0.02em] text-ink text-[clamp(3rem,7.2vw,6rem)] lg:col-span-7">
+          Let&apos;s talk.
+        </h2>
+        <p className="max-w-[40ch] text-[1.0625rem] leading-[1.75] text-ink-2 lg:col-span-5 lg:pb-2">
+          For CTO-level conversations, including fractional CTO work, email me directly. For company
+          work, head to Starkey Digital.
+        </p>
       </div>
+
+      <ul className="mt-14 lg:mt-20">
+        {OUTPUTS.map(({ label, value, href, external }) => (
+          <li key={label}>
+            <div className="groove" />
+            <a
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 py-7 sm:grid-cols-[auto_8rem_1fr_auto] lg:py-9"
+            >
+              <span
+                className="lamp group-hover:bg-lamp group-focus-visible:bg-lamp"
+                aria-hidden="true"
+              />
+              <span className="etched col-start-2 sm:col-start-auto">{label}</span>
+              <span className="expanded col-span-2 col-start-2 row-start-2 [overflow-wrap:anywhere] font-semibold text-ink text-[clamp(1.125rem,2.6vw,2rem)] tracking-[-0.01em] sm:col-span-1 sm:col-start-auto sm:row-start-auto">
+                {value.includes('@') ? (
+                  <>
+                    {value.split('@')[0]}@
+                    <wbr />
+                    {value.split('@')[1]}
+                  </>
+                ) : (
+                  value
+                )}
+              </span>
+              <ArrowUpRight
+                size={22}
+                className="col-start-3 row-start-1 text-label transition-transform duration-300 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-ink sm:col-start-auto sm:row-start-auto"
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        ))}
+        <li aria-hidden="true">
+          <div className="groove" />
+        </li>
+      </ul>
     </section>
   )
 }

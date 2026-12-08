@@ -1,52 +1,46 @@
-import type { Metadata } from 'next'
-import { Syne, JetBrains_Mono, DM_Sans } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Archivo, Martian_Mono } from 'next/font/google'
 import './globals.css'
 
-const syne = Syne({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-syne',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const martian = Martian_Mono({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-})
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-dm',
+  variable: '--font-martian',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Jake Starkey — Systems Architect',
+  title: 'Jake Starkey — Systems Architect & CTO',
   description:
-    'CEO of Starkey Digital. Systems architect with 10+ years of experience building and scaling high-performance systems. Preferred stack: Svelte, SvelteKit, ASP.NET Core. Strong in Kubernetes, GitOps, and cloud-native infrastructure.',
+    'Systems architect and CEO & founder of Starkey Digital. 10+ years building and scaling high-performance systems, from architecture decisions down to the deployment pipeline.',
   keywords: [
     'Jake Starkey',
     'Systems Architect',
+    'CTO',
+    'Fractional CTO',
     'Starkey Digital',
     'Svelte',
     'SvelteKit',
     'ASP.NET Core',
     'Kubernetes',
     'GitOps',
-    'High-Performance Systems',
     'North West UK',
   ],
 }
 
+export const viewport: Viewport = {
+  themeColor: '#0b0b0c',
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${jetbrainsMono.variable} ${dmSans.variable}`}
-    >
+    <html lang="en" data-lens="architect" className={`${archivo.variable} ${martian.variable}`}>
       <body>{children}</body>
     </html>
   )

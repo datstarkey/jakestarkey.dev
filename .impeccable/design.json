@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:57:33.363Z",
+  "title": "Design System: jakestarkey.dev",
+  "extensions": {
+    "colorMeta": {
+      "lamp": {
+        "role": "primary",
+        "displayName": "Indicator Orange",
+        "tonalRamp": [
+          "#3d1405",
+          "#6b230a",
+          "#a2340f",
+          "#d94716",
+          "#ff5a1f",
+          "#ff8656",
+          "#ffb08f",
+          "#ffd9c9"
+        ]
+      },
+      "alu": {
+        "role": "secondary",
+        "displayName": "Raw Aluminium",
+        "tonalRamp": [
+          "#2a2a2e",
+          "#5a5a5f",
+          "#8c8c92",
+          "#b9b9be",
+          "#d6d6d9",
+          "#e4e4e7",
+          "#f0f0f2",
+          "#fafafa"
+        ]
+      },
+      "void": {
+        "role": "neutral",
+        "displayName": "Void",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      },
+      "metal": {
+        "role": "neutral",
+        "displayName": "Anodised Black",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate Black",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      },
+      "groove": {
+        "role": "neutral",
+        "displayName": "Milled Groove",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Chamfer Edge",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Etch Grey",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#050506",
+          "#0b0b0c",
+          "#131315",
+          "#1c1c1f",
+          "#2a2a2e",
+          "#8c8c92",
+          "#b6b6bb",
+          "#e8e8ea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero and the closing contact call; the only uppercase headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per middle station (profile, systems); mixed case, balanced."
+      },
+      "output": {
+        "displayName": "Output",
+        "purpose": "Contact output values."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Readout window headline."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One-line role under the name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose in Soft Ink, 48ch to 62ch."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Stack items and station notes."
+      },
+      "key": {
+        "displayName": "Key legend",
+        "purpose": "Push-key legends; uppercase."
+      },
+      "label": {
+        "displayName": "Etched label",
+        "purpose": "Every label naming a control, field or plate; uppercase, Etch Grey, Ink when live."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Spec plate values in Martian Mono."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chassis",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 1px #1d1d20, 0 30px 80px -30px rgb(0 0 0 / 0.9)",
+        "purpose": "The one chassis: chamfer, edge and long ambient fall onto the void."
+      },
+      {
+        "name": "plate",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 0 0 1px #222226, 0 1px 0 #000, 0 12px 30px -16px rgb(0 0 0 / 0.9)",
+        "purpose": "Fastened nameplates sitting proud of the chassis."
+      },
+      {
+        "name": "recess",
+        "value": "inset 0 2px 10px rgb(0 0 0 / 0.95), inset 0 0 0 1px #000, 0 1px 0 rgb(255 255 255 / 0.05)",
+        "purpose": "Milled recesses: the readout window."
+      },
+      {
+        "name": "key",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 0 0 1px #2a2a2e, 0 1px 0 #000, 0 8px 16px -8px rgb(0 0 0 / 0.9)",
+        "purpose": "Black push-key at rest."
+      },
+      {
+        "name": "key-pressed",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px #2a2a2e, 0 0 0 #000, 0 3px 6px -4px rgb(0 0 0 / 0.9)",
+        "purpose": "Push-key while pressed, with translateY(1px)."
+      },
+      {
+        "name": "key-alu",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 1px 0 #000, 0 10px 20px -10px rgb(0 0 0 / 0.95)",
+        "purpose": "Raw aluminium primary key."
+      },
+      {
+        "name": "lamp-off",
+        "value": "inset 0 1px 1px rgb(0 0 0 / 0.9), 0 1px 0 rgb(255 255 255 / 0.05)",
+        "purpose": "Unlit lamp socket."
+      },
+      {
+        "name": "lamp-on",
+        "value": "0 0 10px 1px rgb(255 90 31 / 0.55), inset 0 -1px 1px rgb(0 0 0 / 0.3)",
+        "purpose": "Lit lamp glow; the only coloured light."
+      },
+      {
+        "name": "bezel",
+        "value": "inset 0 3px 10px rgb(0 0 0 / 0.95), inset 0 0 0 1px #000, 0 1px 0 rgb(255 255 255 / 0.06)",
+        "purpose": "Dial bezel recess."
+      },
+      {
+        "name": "seam",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.04)",
+        "purpose": "Highlight under a 1px black seam between spec rows (inset 1px 0 0 at 0.035 for stack columns)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default curve: key press, boot, reveal, heat cool-down, arrow nudge."
+      },
+      {
+        "name": "ease-etch",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Laser etch of the display name (1150ms, 200ms delay) and its tracking beam."
+      },
+      {
+        "name": "key-press",
+        "value": "120ms",
+        "purpose": "Push-key travel."
+      },
+      {
+        "name": "lamp",
+        "value": "180ms",
+        "purpose": "Lamp and detent colour changes."
+      },
+      {
+        "name": "lens-mark",
+        "value": "260ms",
+        "purpose": "Lens-bound labels lighting."
+      },
+      {
+        "name": "reveal",
+        "value": "420ms",
+        "purpose": "Readout swap: clip from top plus 6px blur."
+      },
+      {
+        "name": "boot",
+        "value": "900ms",
+        "purpose": "Power-on: fade, 8px blur, 6px rise, staggered via --d."
+      },
+      {
+        "name": "dial-sweep",
+        "value": "1500ms linear(0, 0.22 8%, 0.58 17%, 0.9 27%, 1.08 37%, 1.11 43%, 1.06 53%, 0.99 65%, 1.005 79%, 1) 350ms",
+        "purpose": "Dial sweeps into its first detent from -100deg with overshoot."
+      },
+      {
+        "name": "dial-spring",
+        "value": "stiffness 240, damping 19",
+        "purpose": "Dial settling into a detent after drag, key or click."
+      },
+      {
+        "name": "sheen",
+        "value": "600ms opacity",
+        "purpose": "Pointer sheen fade; hidden on hover: none."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Push Key",
+      "kind": "button",
+      "refersTo": "key",
+      "description": "Black machined key for secondary actions; trailing lamp lights on hover and focus.",
+      "html": "<a class=\"ds-key\" href=\"#\">Email Jake <span class=\"ds-lamp\"></span></a>",
+      "css": ".ds-key{display:inline-flex;align-items:center;gap:.75rem;min-height:3rem;padding:0 1.375rem;border-radius:6px;font-family:var(--font-sans);font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--color-ink);background:linear-gradient(180deg,#1d1d20,#131315);box-shadow:inset 0 1px 0 rgb(255 255 255/.09),inset 0 0 0 1px #2a2a2e,0 1px 0 #000,0 8px 16px -8px rgb(0 0 0/.9);transition:transform 120ms cubic-bezier(.16,1,.3,1),box-shadow 120ms,background 180ms}.ds-key:hover{background:linear-gradient(180deg,#232327,#161618)}.ds-key:focus-visible{outline:1px solid var(--color-lamp);outline-offset:3px}.ds-key:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgb(255 255 255/.05),inset 0 0 0 1px #2a2a2e,0 0 0 #000,0 3px 6px -4px rgb(0 0 0/.9)}.ds-lamp{width:6px;height:6px;border-radius:9999px;margin-left:.25rem;background:#1e1e21;box-shadow:inset 0 1px 1px rgb(0 0 0/.9),0 1px 0 rgb(255 255 255/.05);transition:background-color 180ms,box-shadow 180ms}.ds-key:hover .ds-lamp,.ds-key:focus-visible .ds-lamp{background:var(--color-lamp);box-shadow:0 0 10px 1px rgb(255 90 31/.55)}"
+    },
+    {
+      "name": "Aluminium Key",
+      "kind": "button",
+      "refersTo": "key-alu",
+      "description": "Raw aluminium primary key; one per view.",
+      "html": "<a class=\"ds-key-alu\" href=\"#\">Starkey Digital <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-key-alu{display:inline-flex;align-items:center;gap:.75rem;min-height:3rem;padding:0 1.375rem;border-radius:6px;font-family:var(--font-sans);font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#0b0b0c;text-shadow:0 1px 0 rgb(255 255 255/.35);background:linear-gradient(180deg,#e4e4e7,#b9b9be);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 -1px 0 rgb(0 0 0/.25),0 1px 0 #000,0 10px 20px -10px rgb(0 0 0/.95);transition:transform 120ms cubic-bezier(.16,1,.3,1),background 180ms}.ds-key-alu:hover{background:linear-gradient(180deg,#f0f0f2,#c6c6ca)}.ds-key-alu:focus-visible{outline:1px solid var(--color-lamp);outline-offset:3px}.ds-key-alu:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Status Lamp",
+      "kind": "custom",
+      "refersTo": "lamp",
+      "description": "6px indicator; orange only when its element is live.",
+      "html": "<span class=\"ds-lamp-row\"><span class=\"ds-lamp2\"></span><span class=\"ds-lamp2 ds-on\"></span></span>",
+      "css": ".ds-lamp-row{display:inline-flex;gap:12px;padding:12px;background:#0b0b0c}.ds-lamp2{width:6px;height:6px;border-radius:9999px;background:#1e1e21;box-shadow:inset 0 1px 1px rgb(0 0 0/.9),0 1px 0 rgb(255 255 255/.05);transition:background-color 180ms,box-shadow 180ms}.ds-lamp2.ds-on{background:var(--color-lamp);box-shadow:0 0 10px 1px rgb(255 90 31/.55),inset 0 -1px 1px rgb(0 0 0/.3)}"
+    },
+    {
+      "name": "Spec Plate",
+      "kind": "card",
+      "refersTo": "spec-plate",
+      "description": "Fastened nameplate of etched keys and mono values; lens-bound rows light.",
+      "html": "<div class=\"ds-plate\"><p class=\"ds-etched ds-c\">Specification</p><dl><div class=\"ds-row ds-live\"><dt class=\"ds-etched\">Role</dt><dd>Systems architect</dd></div><div class=\"ds-row\"><dt class=\"ds-etched\">Base</dt><dd>North West, UK</dd></div></dl></div>",
+      "css": ".ds-plate{position:relative;max-width:26rem;padding:1.75rem 2rem 1.5rem;border-radius:12px;background:#131315;box-shadow:inset 0 1px 0 rgb(255 255 255/.07),inset 0 0 0 1px #222226,0 1px 0 #000,0 12px 30px -16px rgb(0 0 0/.9)}.ds-etched{margin:0;text-transform:uppercase;font-family:var(--font-sans);font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:600;letter-spacing:.16em;font-size:.6875rem;color:var(--color-label)}.ds-c{text-align:center;padding-bottom:1rem}.ds-plate dl{margin:0}.ds-row{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;align-items:baseline;padding:.75rem 0;border-top:1px solid #000;box-shadow:inset 0 1px 0 rgb(255 255 255/.04)}.ds-row dd{margin:0;font-family:var(--font-mono);font-size:.8125rem;color:var(--color-ink)}.ds-row.ds-live dt{color:var(--color-ink);transition:color 260ms}"
+    },
+    {
+      "name": "Readout Window",
+      "kind": "card",
+      "refersTo": "readout",
+      "description": "Recessed smoked-glass window under the dial; swaps with a clip and blur reveal.",
+      "html": "<div class=\"ds-readout\"><p class=\"ds-rh\">Systems that hold up under load.</p><ul class=\"ds-rl\"><li>Architecture decisions to deploy pipeline.</li><li>Kubernetes and GitOps underneath.</li></ul></div>",
+      "css": ".ds-readout{position:relative;overflow:hidden;width:min(100%,26rem);min-height:9.5rem;padding:1.25rem 1.5rem 1.375rem;border-radius:10px;background:linear-gradient(180deg,#040405,#070708 30%,#08080a);box-shadow:inset 0 2px 10px rgb(0 0 0/.95),inset 0 0 0 1px #000,0 1px 0 rgb(255 255 255/.05)}.ds-readout::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(165deg,rgb(255 255 255/.06),transparent 34%);box-shadow:inset 0 0 40px rgb(0 0 0/.6)}.ds-rh{margin:0 0 .75rem;font-family:var(--font-sans);font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:700;font-size:1.125rem;line-height:1.25;letter-spacing:-.01em;color:var(--color-ink)}.ds-rl{margin:0;padding:0;list-style:none;display:grid;gap:.375rem;font-family:var(--font-sans);font-size:.875rem;line-height:1.5;color:var(--color-ink-2)}"
+    },
+    {
+      "name": "Station Rail",
+      "kind": "nav",
+      "refersTo": "station-link",
+      "description": "Left margin rail; the current station lights its lamp and label.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rlink ds-cur\" href=\"#\">Top<i></i></a><a class=\"ds-rlink\" href=\"#\">Profile<i></i></a><a class=\"ds-rlink\" href=\"#\">Systems<i></i></a></nav>",
+      "css": ".ds-rail{display:grid;gap:1.25rem;padding:1rem;background:#0b0b0c}.ds-rlink{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:.75rem;text-decoration:none;text-transform:uppercase;font-family:var(--font-sans);font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:600;letter-spacing:.16em;font-size:.6875rem;color:var(--color-label);transition:color 200ms}.ds-rlink:hover,.ds-rlink.ds-cur{color:var(--color-ink)}.ds-rlink:focus-visible{outline:1px solid var(--color-lamp);outline-offset:3px}.ds-rlink i{width:6px;height:6px;border-radius:9999px;background:#1e1e21;box-shadow:inset 0 1px 1px rgb(0 0 0/.9)}.ds-rlink.ds-cur i{background:var(--color-lamp);box-shadow:0 0 10px 1px rgb(255 90 31/.55)}"
+    },
+    {
+      "name": "Channel Plate",
+      "kind": "chip",
+      "refersTo": "channel-plate",
+      "description": "Small plate heading a stack column; lamp lights when the active lens draws on it.",
+      "html": "<div class=\"ds-chan ds-live\"><span></span><h3>Infrastructure</h3></div>",
+      "css": ".ds-chan{display:flex;align-items:center;gap:.75rem;min-height:4rem;max-width:14rem;padding:.75rem .875rem;border-radius:6px;background:#131315;box-shadow:inset 0 1px 0 rgb(255 255 255/.07),inset 0 0 0 1px #222226,0 1px 0 #000,0 12px 30px -16px rgb(0 0 0/.9)}.ds-chan span{flex-shrink:0;width:6px;height:6px;border-radius:9999px;background:#1e1e21;box-shadow:inset 0 1px 1px rgb(0 0 0/.9)}.ds-chan h3{margin:0;text-transform:uppercase;font-family:var(--font-sans);font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:600;letter-spacing:.16em;font-size:.6875rem;color:var(--color-label);transition:color 260ms}.ds-chan.ds-live span{background:var(--color-lamp);box-shadow:0 0 10px 1px rgb(255 90 31/.55)}.ds-chan.ds-live h3{color:var(--color-ink)}"
+    },
+    {
+      "name": "Dial",
+      "kind": "custom",
+      "refersTo": "detent",
+      "description": "Knurled knob on a recessed bezel with an orange pointer bead; simplified static snapshot.",
+      "html": "<div class=\"ds-dial\"><div class=\"ds-bezel\"></div><div class=\"ds-knob\" tabindex=\"0\" role=\"slider\" aria-label=\"Lens\" aria-valuenow=\"0\"><div class=\"ds-cap\"></div><span class=\"ds-ind\"></span></div></div>",
+      "css": ".ds-dial{position:relative;width:12rem;height:12rem;margin:1rem}.ds-bezel{position:absolute;inset:0;border-radius:9999px;background:radial-gradient(circle,#040405 62%,#0d0d0f 100%);box-shadow:inset 0 3px 10px rgb(0 0 0/.95),inset 0 0 0 1px #000,0 1px 0 rgb(255 255 255/.06)}.ds-knob{position:absolute;inset:7%;border-radius:9999px;cursor:grab;transform:rotate(-50deg);background:repeating-conic-gradient(from 0deg,#2d2d31 0deg 1.4deg,#0c0c0d 1.4deg 2.8deg);box-shadow:0 0 0 1px #000,0 14px 30px -10px rgb(0 0 0/.95),0 4px 8px -2px rgb(0 0 0/.8);transition:transform 400ms cubic-bezier(.16,1,.3,1)}.ds-knob:hover{transform:rotate(0deg)}.ds-knob:focus-visible{outline:1px solid var(--color-lamp);outline-offset:3px}.ds-cap{position:absolute;inset:11%;border-radius:9999px;background:repeating-radial-gradient(circle at 50% 50%,#1b1b1e 0 1px,#121214 1px 2.5px),#141416;box-shadow:0 0 0 1px #000,inset 0 1px 0 rgb(255 255 255/.09),inset 0 -2px 6px rgb(0 0 0/.6)}.ds-ind{position:absolute;left:50%;top:7%;width:3px;height:26%;transform:translateX(-50%);border-radius:2px;background:#050506}.ds-ind::before{content:'';position:absolute;left:50%;top:0;width:7px;height:7px;transform:translate(-50%,-2px);border-radius:9999px;background:var(--color-lamp);box-shadow:0 0 12px 2px rgb(255 90 31/.5)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Machined Instrument",
+    "overview": "The whole page is one object: a slab of bead-blasted black anodised aluminium, milled, fastened at the corners and lit by a single indicator lamp. Nothing floats above it. Sections are stations cut into the same chassis, separated by milled grooves, labelled on a strict left margin rail. Depth comes from the metal itself: inset recesses, 1px chamfer highlights along top edges, and a soft pointer-following sheen across the surface.\n\nHierarchy is carried by scale contrast in one expanded grotesk, not by boxes. Display type is huge, extra-bold and widened to 125%; labels are tiny, widened, tracked and \"laser-etched\" in a mid grey. Between them sits plain, readable body copy. Data sits in Martian Mono on the spec plate. The one colour is the indicator orange, and it only ever marks what is live right now.\n\nThe signature is the knurled dial: dragging, arrow keys or a click on a detent springs it into ARCHITECT, CTO or OPERATOR, and the lens it selects lights the matching spec rows and stack channels across the page. The page refuses the dark-dev-portfolio template of terminal snippets, neon accents and skill-card grids.",
+    "keyCharacteristics": [
+      "Total material coverage: every surface is metal (chassis, plate, recess), never flat colour.",
+      "Near-neutral blacks with no blue cast.",
+      "One expanded grotesk at extreme scale contrast; hierarchy without cards.",
+      "A single orange lamp that lights only the live element.",
+      "Physical controls: push-keys that depress 1px, a sprung dial, lamps that glow.",
+      "Motion as power-on and mechanism: etch, boot, sweep, spring, reveal."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Indicator Orange appears only on the element that is live: selected, current, matched by the active lens, hovered or focused. It is never decoration, never a heading colour, never a background fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Black Rule",
+        "body": "Blacks stay neutral (hue-free greys around #050506 to #2a2a2e). No blue-black, no navy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scale Contrast Rule",
+        "body": "Hierarchy comes from the jump between 6rem display and 0.6875rem label, not from containers, colour or weight ladders in between.",
+        "section": "typography"
+      },
+      {
+        "name": "The Etched Label Rule",
+        "body": "A label is always expanded, uppercase, tracked 0.14em to 0.16em and Etch Grey; it turns Ink when its element is live. A label names a control, field or plate. It is never a kicker above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Chamfer Rule",
+        "body": "Every raised surface has a 1px inset top highlight (white at 6% to 9%) and a 1px dark outline. Every recessed surface has a dark inner shadow and a 1px light lower lip.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Float Rule",
+        "body": "Nothing hovers. Drops stay tight and negative-spread (for example 0 8px 16px -8px); there are no blurred card shadows and no hard offset shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every surface on metal: chassis, plate or recess, with grain and chamfer edges.",
+      "Do light Indicator Orange only on the live element, always with its glow.",
+      "Do set labels in the etched style (0.6875rem, 600, 0.16em, uppercase, wdth 125) and switch them to Ink when live.",
+      "Do separate stations with 2px grooves and station names on the left rail, not with boxed sections.",
+      "Do make controls physical: 1px press travel, sprung settling, lamp feedback.",
+      "Do give reduced-motion users instant states for etch, boot, reveal, sweep and dial."
+    ],
+    "donts": [
+      "Don't add a second accent colour or use orange for headings, fills or decoration.",
+      "Don't use blue-tinted blacks or navy.",
+      "Don't wrap content in floating cards or use blurred, lifted card shadows; plates are fastened nameplates, used for the spec sheet and channel headings.",
+      "Don't use terminal snippets, neon glows or a grid of skill cards.",
+      "Don't put a kicker or eyebrow label above a headline.",
+      "Don't use more than one raw-aluminium key in a view."
+    ]
+  }
+}

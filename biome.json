@@ -1,7 +1,11 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.4.2/schema.json",
-  "organizeImports": {
-    "enabled": true
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
   },
   "linter": {
     "enabled": true,
@@ -23,7 +27,15 @@
     }
   },
   "files": {
-    "includes": ["src/**/*.{ts,tsx,js,jsx}"],
-    "ignore": ["node_modules", ".next"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next"
+    ]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
   }
 }
