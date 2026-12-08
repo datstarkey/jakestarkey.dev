@@ -45,7 +45,7 @@ Jake is a serious technical leader: CTO-level, and aiming to offer fractional CT
 - Name: Jake Starkey. Handle: `datstarkey` (GitHub). Domain: jakestarkey.dev.
 - Company: Starkey Digital (CEO & founder).
 - Location: North West, UK.
-- Contact email: jakestarkey@gmail.com.
+- Contact email: jake.starkey@starkeydigital.com.
 - Voice in current copy: first person, direct, plain, dry ("make shipping boring in the best possible way"). It is confident without hype.
 
 ## Evidence on Hand

@@ -1,6 +1,6 @@
 export const links = {
-  email: 'jakestarkey@gmail.com',
-  mailto: 'mailto:jakestarkey@gmail.com',
+  email: 'jake.starkey@starkeydigital.com',
+  mailto: 'mailto:jake.starkey@starkeydigital.com',
   github: 'https://github.com/datstarkey',
   starkeyDigital: 'https://starkeydigital.com',
 }
