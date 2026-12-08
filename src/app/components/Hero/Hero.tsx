@@ -37,8 +37,8 @@ export default function Hero() {
             className="boot mt-3 max-w-[48ch] text-[1.0625rem] leading-[1.7] text-ink-2"
             style={{ '--d': '340ms' } as React.CSSProperties}
           >
-            10+ years building and scaling high-performance systems, from architecture decisions
-            down to the deployment pipeline.
+            I care about the full picture: the architecture, the business, and the pipeline that
+            ships it.
           </p>
           <div
             className="boot mt-10 flex flex-wrap gap-3"

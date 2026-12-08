@@ -9,11 +9,11 @@ import Systems from './components/Systems/Systems'
 
 export default function Home() {
   return (
-    <div className="sm:p-3 lg:p-4">
-      <div className="chassis overflow-clip sm:rounded-2xl">
+    <div className="p-1.5 sm:p-3 lg:p-4">
+      <div className="chassis overflow-clip rounded-xl sm:rounded-2xl">
         <Sheen />
-        <Fastener className="top-3 left-3 hidden sm:block" />
-        <Fastener className="top-3 right-3 hidden sm:block" />
+        <Fastener className="top-2.5 left-2.5 sm:top-3 sm:left-3" />
+        <Fastener className="top-2.5 right-2.5 sm:top-3 sm:right-3" />
         <div className="mx-auto grid max-w-[1440px] px-5 sm:px-10 lg:grid-cols-[10rem_1fr] lg:gap-x-12 lg:px-14">
           <aside className="lg:pt-12">
             <StationRail />

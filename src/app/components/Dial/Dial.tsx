@@ -5,7 +5,6 @@ import {
   type PointerEvent,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
@@ -15,7 +14,6 @@ import styles from './Dial.module.css'
 const DETENTS = [-50, 0, 50]
 const MIN = -78
 const MAX = 78
-const BOOT_ANGLE = -150
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 const nearest = (angle: number) =>
@@ -88,21 +86,14 @@ export default function Dial() {
     [settle],
   )
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced.current) return
-    angle.current = BOOT_ANGLE
-    paint()
-  }, [paint])
+    return () => cancelAnimationFrame(frame.current)
+  }, [])
 
   useEffect(() => {
-    if (reduced.current) return
-    const t = window.setTimeout(() => settle(DETENTS[0]), 450)
-    return () => {
-      window.clearTimeout(t)
-      cancelAnimationFrame(frame.current)
-    }
-  }, [settle])
+    document.documentElement.dataset.lens = lenses[index].id
+  }, [index])
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     cancelAnimationFrame(frame.current)
@@ -192,36 +183,32 @@ export default function Dial() {
         })}
 
         <div className={styles.bezel} />
-        <div
-          ref={knob}
-          className={styles.knob}
-          role="slider"
-          tabIndex={0}
-          aria-label="Lens"
-          aria-valuemin={0}
-          aria-valuemax={DETENTS.length - 1}
-          aria-valuenow={index}
-          aria-valuetext={lens.label}
-          style={{ transform: `rotate(${DETENTS[0]}deg)` }}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-          onKeyDown={onKeyDown}
-        >
-          <div className={styles.cap} />
-          <span className={styles.indicator} />
+        <div className={styles.sweep}>
+          <div
+            ref={knob}
+            className={styles.knob}
+            role="slider"
+            tabIndex={0}
+            aria-label="Lens"
+            aria-valuemin={0}
+            aria-valuemax={DETENTS.length - 1}
+            aria-valuenow={index}
+            aria-valuetext={lens.label}
+            style={{ transform: `rotate(${DETENTS[0]}deg)` }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onKeyDown={onKeyDown}
+          >
+            <div className={styles.cap} />
+            <span className={styles.indicator} />
+          </div>
         </div>
         <div className={styles.glint} aria-hidden="true" />
       </div>
 
       <div className={`recess ${styles.readout}`} aria-live="polite">
-        <div className={styles.meta}>
-          <span>
-            LENS {index + 1}/{lenses.length}
-          </span>
-          <span>{lens.label.toUpperCase()}</span>
-        </div>
         <div key={lens.id} className="reveal">
           <p className={styles.headline}>{lens.headline}</p>
           <ul className={styles.lines}>

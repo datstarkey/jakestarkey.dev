@@ -38,7 +38,7 @@ Jake is a serious technical leader: CTO-level, and aiming to offer fractional CT
 - Skills data lives in `src/data/skills.ts`.
 - The old Contact copy ("open to platform engineering and full stack development roles") is retired: the page positions Jake as a CTO, not a job seeker.
 - Open decision: whether fractional CTO work is offered now or framed as future. Do not state availability or terms until Jake confirms.
-- Open decision: the Starkey Digital URL to link to is not yet recorded in the codebase.
+- Starkey Digital links to https://starkeydigital.com (resolves; confirm with Jake if a different address is preferred).
 
 ## Brand Commitments
 

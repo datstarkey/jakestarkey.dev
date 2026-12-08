@@ -81,9 +81,6 @@
     letter-spacing: 0.16em;
     font-size: 0.6875rem;
     color: var(--color-label);
-    text-shadow:
-      0 -1px 0 rgb(0 0 0 / 0.9),
-      0 1px 0 rgb(255 255 255 / 0.05);
   }
 
   .groove {
@@ -123,6 +120,25 @@
   }
 
   .lamp[data-on="true"] {
+    background: var(--color-lamp);
+    box-shadow:
+      0 0 10px 1px rgb(255 90 31 / 0.55),
+      inset 0 -1px 1px rgb(0 0 0 / 0.3);
+  }
+
+  [data-lenses] .lens-mark {
+    transition: color 260ms;
+  }
+
+  :root[data-lens="architect"] [data-lenses~="architect"] .lens-mark,
+  :root[data-lens="cto"] [data-lenses~="cto"] .lens-mark,
+  :root[data-lens="operator"] [data-lenses~="operator"] .lens-mark {
+    color: var(--color-ink);
+  }
+
+  :root[data-lens="architect"] [data-lenses~="architect"] .lamp,
+  :root[data-lens="cto"] [data-lenses~="cto"] .lamp,
+  :root[data-lens="operator"] [data-lenses~="operator"] .lamp {
     background: var(--color-lamp);
     box-shadow:
       0 0 10px 1px rgb(255 90 31 / 0.55),

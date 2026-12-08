@@ -18,8 +18,8 @@ export const lenses: Lens[] = [
     label: 'Architect',
     headline: 'Systems built to scale.',
     lines: [
-      '10+ years designing and scaling high-performance systems.',
-      'Architecture decisions down to the deployment pipeline.',
+      'High-performance systems, designed to scale.',
+      'Lean, fast and production-ready by default.',
       'Svelte, SvelteKit and ASP.NET Core by preference.',
     ],
   },
@@ -29,7 +29,7 @@ export const lenses: Lens[] = [
     headline: 'Engineering that answers to the business.',
     lines: [
       'CEO and founder of Starkey Digital.',
-      'The right tool for the job, not the fashionable one.',
+      'Owns the whole picture, from architecture to the deployment pipeline.',
       'Open to conversations about fractional CTO work.',
     ],
   },
@@ -45,17 +45,26 @@ export const lenses: Lens[] = [
   },
 ]
 
-export const spec: { label: string; value: string }[] = [
-  { label: 'Name', value: 'Jake Starkey' },
-  { label: 'Role', value: 'Systems Architect' },
-  { label: 'Company', value: 'Starkey Digital, CEO & founder' },
-  { label: 'Base', value: 'North West, UK' },
-  { label: 'Service', value: '10+ years' },
-  { label: 'Preferred', value: 'Svelte · SvelteKit · ASP.NET Core' },
-  { label: 'Infra', value: 'Kubernetes · GitOps · Terraform' },
-  { label: 'Cloud', value: 'AWS · Azure' },
-  { label: 'Handle', value: 'datstarkey' },
+export const spec: { label: string; value: string; lenses: string }[] = [
+  { label: 'Name', value: 'Jake Starkey', lenses: '' },
+  { label: 'Role', value: 'Systems Architect', lenses: 'architect' },
+  { label: 'Company', value: 'Starkey Digital, CEO & founder', lenses: 'cto' },
+  { label: 'Base', value: 'North West, UK', lenses: '' },
+  { label: 'Service', value: '10+ years', lenses: 'cto' },
+  { label: 'Preferred', value: 'Svelte · SvelteKit · ASP.NET Core', lenses: 'architect' },
+  { label: 'Infra', value: 'Kubernetes · GitOps · Terraform', lenses: 'operator' },
+  { label: 'Cloud', value: 'AWS · Azure', lenses: 'operator' },
+  { label: 'Handle', value: 'datstarkey', lenses: '' },
 ]
+
+export const channelLenses: Record<string, string> = {
+  frontend: 'architect cto',
+  backend: 'architect cto',
+  'devops-cloud': 'operator cto',
+  cicd: 'operator cto',
+  databases: 'architect cto',
+  testing: 'operator cto',
+}
 
 export const preferred = new Set([
   'Svelte',

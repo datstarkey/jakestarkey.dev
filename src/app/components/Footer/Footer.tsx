@@ -9,8 +9,8 @@ export default function Footer() {
         <span className="etched">North West, UK</span>
         <span className="etched">Next.js · Cloudflare</span>
       </div>
-      <Fastener className="bottom-3 left-3 hidden sm:block" />
-      <Fastener className="bottom-3 right-3 hidden sm:block" />
+      <Fastener className="bottom-2.5 left-2.5 sm:bottom-3 sm:left-3" />
+      <Fastener className="bottom-2.5 right-2.5 sm:bottom-3 sm:right-3" />
     </footer>
   )
 }

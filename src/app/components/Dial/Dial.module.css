@@ -6,12 +6,11 @@
 }
 
 .dial {
-  --size: clamp(14rem, 25vw, 20rem);
+  --size: clamp(12rem, 22vw, 20rem);
   position: relative;
   width: var(--size);
   height: var(--size);
   margin-top: 2.5rem;
-  touch-action: none;
 }
 
 .ticks {
@@ -33,9 +32,30 @@
     0 1px 0 rgb(255 255 255 / 0.06);
 }
 
-.knob {
+.sweep {
   position: absolute;
   inset: 7%;
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sweep {
+    animation: sweep 1500ms
+      linear(0, 0.22 8%, 0.58 17%, 0.9 27%, 1.08 37%, 1.11 43%, 1.06 53%, 0.99 65%, 1.005 79%, 1)
+      350ms both;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(-100deg);
+  }
+}
+
+.knob {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
   border-radius: 9999px;
   cursor: grab;
   background: repeating-conic-gradient(from 0deg, #2d2d31 0deg 1.4deg, #0c0c0d 1.4deg 2.8deg);
@@ -92,6 +112,9 @@
   inset: 7%;
   border-radius: 9999px;
   pointer-events: none;
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.2),
+    inset 0 -1px 1px rgb(0 0 0 / 0.8);
   mix-blend-mode: screen;
   background: conic-gradient(
     from 210deg,
@@ -109,7 +132,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.25rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
   transform: translate(-50%, -50%);
   color: var(--color-label);
   transition: color 180ms;
@@ -123,7 +147,7 @@
 
 .readout {
   width: min(100%, 26rem);
-  min-height: 11.5rem;
+  min-height: 9.5rem;
   border-radius: 10px;
   padding: 1.25rem 1.5rem 1.375rem;
   position: relative;
@@ -135,18 +159,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(165deg, rgb(255 255 255 / 0.05), transparent 38%);
-}
-
-.meta {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
-  color: var(--color-label);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 0.875rem;
+  border-radius: inherit;
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 0.06), transparent 34%),
+    radial-gradient(120% 70% at 85% 120%, rgb(255 255 255 / 0.035), transparent 60%);
+  box-shadow: inset 0 0 40px rgb(0 0 0 / 0.6);
 }
 
 .headline {

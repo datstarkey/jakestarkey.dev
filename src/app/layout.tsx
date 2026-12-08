@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${martian.variable}`}>
+    <html lang="en" data-lens="architect" className={`${archivo.variable} ${martian.variable}`}>
       <body>{children}</body>
     </html>
   )
