@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { spec } from '@/data/profile'
 import Fastener from '../Fastener/Fastener'
 
@@ -32,6 +33,17 @@ export default function Profile() {
         </div>
 
         <div className="order-1 grid max-w-[62ch] content-start gap-5 text-[1.0625rem] leading-[1.75] text-ink-2 lg:order-2 lg:col-span-6 lg:col-start-7 xl:col-start-7">
+          <div className="recess mb-5 w-full max-w-[16rem] rounded-xl p-1.5">
+            <Image
+              src="/jake-starkey.webp"
+              alt="Jake Starkey"
+              width={800}
+              height={1000}
+              sizes="16rem"
+              unoptimized
+              className="block h-auto w-full rounded-lg"
+            />
+          </div>
           <p>
             Systems architect with 10+ years of experience building and scaling high-performance
             systems, based in the North West, UK, and CEO &amp; founder of{' '}

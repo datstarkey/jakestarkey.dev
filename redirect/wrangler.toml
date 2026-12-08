@@ -1,0 +1,5 @@
+# Deployed by hand (`wrangler deploy` in this folder); Workers Builds only deploys the site.
+name = "jakestarkey-dev-www-redirect"
+main = "index.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "www.jakestarkey.dev", custom_domain = true }]
