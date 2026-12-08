@@ -36,7 +36,15 @@ export default function Contact() {
               />
               <span className="etched col-start-2 sm:col-start-auto">{label}</span>
               <span className="expanded col-span-2 col-start-2 row-start-2 [overflow-wrap:anywhere] font-semibold text-ink text-[clamp(1.125rem,2.6vw,2rem)] tracking-[-0.01em] sm:col-span-1 sm:col-start-auto sm:row-start-auto">
-                {value}
+                {value.includes('@') ? (
+                  <>
+                    {value.split('@')[0]}@
+                    <wbr />
+                    {value.split('@')[1]}
+                  </>
+                ) : (
+                  value
+                )}
               </span>
               <ArrowUpRight
                 size={22}
