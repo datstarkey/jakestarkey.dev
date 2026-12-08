@@ -1,116 +1,61 @@
-import { Github, Mail, MapPin, ExternalLink } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { links } from '@/data/profile'
 
-function SectionLabel({ num, label }: { num: string; label: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-16">
-      <span className="font-mono text-[11px] text-accent tracking-[0.1em]">{num}</span>
-      <span className="font-mono text-[11px] text-ink-3 tracking-[0.12em] uppercase">
-        <span className="text-line mr-2">——</span>
-        {label}
-      </span>
-    </div>
-  )
-}
-
-const CONTACT_ITEMS = [
-  {
-    label: 'Email',
-    value: 'jakestarkey@gmail.com',
-    href: 'mailto:jakestarkey@gmail.com',
-    Icon: Mail,
-    external: false,
-  },
-  {
-    label: 'GitHub',
-    value: 'github.com/datstarkey',
-    href: 'https://github.com/datstarkey',
-    Icon: Github,
-    external: true,
-  },
-  {
-    label: 'Location',
-    value: 'North West, UK',
-    href: null,
-    Icon: MapPin,
-    external: false,
-  },
+const OUTPUTS = [
+  { label: 'Email', value: links.email, href: links.mailto, external: false },
+  { label: 'Company', value: 'starkeydigital.com', href: links.starkeyDigital, external: true },
+  { label: 'Code', value: 'github.com/datstarkey', href: links.github, external: true },
 ]
 
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-32 pb-40"
-      style={{ borderTop: '1px solid #131420' }}
+      className="grid items-center gap-14 py-24 lg:grid-cols-12 lg:gap-10 lg:py-36"
     >
-      <div className="max-w-[1200px] mx-auto px-8">
-        <SectionLabel num="03" label="Contact" />
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          {/* Left: copy + primary CTA */}
-          <div>
-            <h2
-              className="font-display font-bold text-ink leading-[1.1] mb-6"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}
-            >
-              Let&apos;s build
-              <br />
-              <em className="not-italic text-accent font-normal">something great.</em>
-            </h2>
-
-            <p className="font-sans font-light text-ink-2 leading-[1.85] mb-10">
-              Open to platform engineering and full stack development roles, freelance projects,
-              and interesting conversations. Reach out below, or head straight to GitHub to
-              see what I&apos;ve been shipping.
-            </p>
-
-            {/* Primary GitHub CTA */}
-            <a
-              href="https://github.com/datstarkey"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-bg bg-accent px-6 py-3 transition-opacity duration-200 hover:opacity-85"
-            >
-              <Github size={14} />
-              View all work on GitHub
-              <ExternalLink size={11} />
-            </a>
-          </div>
-
-          {/* Right: contact details */}
-          <div style={{ border: '1px solid #1c1d2a' }}>
-            {CONTACT_ITEMS.map(({ label, value, href, Icon, external }, i) => (
-              <div
-                key={label}
-                className="flex items-center justify-between px-6 py-5"
-                style={
-                  i < CONTACT_ITEMS.length - 1 ? { borderBottom: '1px solid #131420' } : {}
-                }
-              >
-                <div className="flex items-center gap-2.5">
-                  <Icon size={12} className="text-accent shrink-0" />
-                  <span className="font-mono text-[11px] text-ink-3 uppercase tracking-[0.1em]">
-                    {label}
-                  </span>
-                </div>
-
-                {href ? (
-                  <a
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noopener noreferrer' : undefined}
-                    className="font-mono text-[0.8125rem] text-ink-2 hover:text-accent transition-colors duration-150"
-                  >
-                    {value}
-                  </a>
-                ) : (
-                  <span className="font-mono text-[0.8125rem] text-ink-2">{value}</span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="lg:col-span-6">
+        <h2 className="expanded font-extrabold uppercase leading-[0.92] tracking-[-0.02em] text-ink text-[clamp(2.75rem,6vw,5rem)]">
+          Let&apos;s talk.
+        </h2>
+        <p className="mt-8 max-w-[46ch] text-[1.0625rem] leading-[1.75] text-ink-2">
+          For CTO-level conversations, including fractional CTO work, email me directly. For company
+          work, head to Starkey Digital.
+        </p>
       </div>
+
+      <ul className="recess grid overflow-hidden rounded-xl lg:col-span-6">
+        {OUTPUTS.map(({ label, value, href, external }, i) => (
+          <li
+            key={label}
+            className={
+              i ? 'border-black border-t shadow-[inset_0_1px_0_rgb(255_255_255/0.035)]' : ''
+            }
+          >
+            <a
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 px-6 py-6 transition-colors duration-200 hover:bg-white/[0.02] sm:px-8"
+            >
+              <span
+                className="lamp group-hover:bg-lamp group-focus-visible:bg-lamp"
+                aria-hidden="true"
+              />
+              <span className="grid gap-1.5 sm:grid-cols-[6rem_1fr] sm:items-center sm:gap-4">
+                <span className="etched">{label}</span>
+                <span className="break-all font-mono text-[0.875rem] text-ink transition-colors group-hover:text-white">
+                  {value}
+                </span>
+              </span>
+              <ArrowUpRight
+                size={16}
+                className="text-label transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

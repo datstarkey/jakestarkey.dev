@@ -76,6 +76,16 @@ export const skills: SkillCategory[] = [
   {
     id: 'testing',
     title: 'Testing & QA',
-    items: ['Playwright', 'Vitest', 'Selenium', 'xUnit', 'NUnit', 'Jest', 'TDD', 'E2E Testing', 'Load Testing'],
+    items: [
+      'Playwright',
+      'Vitest',
+      'Selenium',
+      'xUnit',
+      'NUnit',
+      'Jest',
+      'TDD',
+      'E2E Testing',
+      'Load Testing',
+    ],
   },
 ]
