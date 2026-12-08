@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T12:56:54.848Z",
+  "generatedAt": "2026-12-08T12:57:33.363Z",
   "title": "Design System: jakestarkey.dev",
   "extensions": {
     "colorMeta": {
@@ -148,11 +148,11 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The name in the hero and the contact call; uppercase."
+        "purpose": "The name in the hero and the closing contact call; the only uppercase headings."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "One per station; uppercase, balanced."
+        "purpose": "One per middle station (profile, systems); mixed case, balanced."
       },
       "output": {
         "displayName": "Output",

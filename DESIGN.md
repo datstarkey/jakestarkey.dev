@@ -22,9 +22,9 @@ typography:
     fontVariation: "'wdth' 125"
   headline:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 5vw, 4.25rem)"
-    fontWeight: 800
-    lineHeight: 0.95
+    fontSize: "clamp(2rem, 3.6vw, 3.25rem)"
+    fontWeight: 700
+    lineHeight: 1.05
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 125"
   output:
@@ -197,8 +197,8 @@ A graphite ramp of neutral, very slightly warm-free blacks and greys, plus one i
 **Character:** One grotesk stretched two ways: widened and extra-bold for the engraved display, widened, tiny and tracked for etched labels, normal width for reading. Mono is reserved for machine data.
 
 ### Hierarchy
-- **Display** (800, clamp(3rem, 7.2vw, 6rem), 0.9, uppercase, wdth 125): the name in the hero and the contact call. Two per page.
-- **Headline** (800, clamp(2.25rem, 5vw, 4.25rem), 0.95, uppercase, wdth 125, balanced): one per station.
+- **Display** (800, clamp(3rem, 7.2vw, 6rem), 0.9 to 0.92, uppercase, wdth 125): the name in the hero and the contact call, which echoes it as the close. Two per page; the only uppercase headings.
+- **Headline** (700, clamp(2rem, 3.6vw, 3.25rem), 1.05, mixed case, wdth 125, balanced, 16ch to 18ch): one per middle station (profile, systems).
 - **Output** (600, clamp(1.125rem, 2.6vw, 2rem), wdth 125): contact output values.
 - **Title** (700, 1.125rem, 1.25, wdth 125, balanced): the readout headline.
 - **Lede** (500, clamp(1.0625rem, 1.4vw, 1.25rem)): the one-line role under the name.
