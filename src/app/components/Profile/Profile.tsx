@@ -4,7 +4,7 @@ import Fastener from '../Fastener/Fastener'
 export default function Profile() {
   return (
     <section id="profile" className="py-24 lg:py-32">
-      <h2 className="expanded max-w-[18ch] text-balance font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-ink text-[clamp(2.25rem,5vw,4.25rem)]">
+      <h2 className="expanded max-w-[18ch] text-balance font-bold leading-[1.05] tracking-[-0.02em] text-ink text-[clamp(2rem,3.6vw,3.25rem)]">
         The right tool, not the fashionable one.
       </h2>
 

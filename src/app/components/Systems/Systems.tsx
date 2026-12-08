@@ -5,10 +5,8 @@ export default function Systems() {
   return (
     <section id="systems" className="py-24 lg:py-32">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-        <h2 className="expanded text-balance font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-ink text-[clamp(2.25rem,5vw,4.25rem)] lg:col-span-7">
-          The stack,
-          <br />
-          end to end.
+        <h2 className="expanded max-w-[16ch] text-balance font-bold leading-[1.05] tracking-[-0.02em] text-ink text-[clamp(2rem,3.6vw,3.25rem)] lg:col-span-7">
+          The stack, end to end.
         </h2>
         <div className="grid gap-3 text-[0.9375rem] leading-relaxed text-ink-2 lg:col-span-5">
           <p>Turn the dial to light the channels each lens draws on.</p>
