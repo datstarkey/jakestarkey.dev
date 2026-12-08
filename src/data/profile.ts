@@ -1,3 +1,11 @@
+export const site = {
+  url: 'https://jakestarkey.dev',
+  name: 'Jake Starkey',
+  title: 'Jake Starkey — Systems Architect & CTO',
+  description:
+    'Systems architect and CEO & founder of Starkey Digital. 10+ years building and scaling high-performance systems, from architecture to the deployment pipeline.',
+}
+
 export const links = {
   email: 'jake.starkey@starkeydigital.com',
   mailto: 'mailto:jake.starkey@starkeydigital.com',
