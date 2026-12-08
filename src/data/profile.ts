@@ -48,10 +48,10 @@ export const lenses: Lens[] = [
 export const spec: { label: string; value: string; lenses: string }[] = [
   { label: 'Name', value: 'Jake Starkey', lenses: '' },
   { label: 'Role', value: 'Systems Architect', lenses: 'architect' },
-  { label: 'Company', value: 'Starkey Digital, CEO & founder', lenses: 'cto' },
+  { label: 'Company', value: 'Starkey Digital, CEO\u00a0& founder', lenses: 'cto' },
   { label: 'Base', value: 'North West, UK', lenses: '' },
   { label: 'Service', value: '10+ years', lenses: 'cto' },
-  { label: 'Preferred', value: 'Svelte\u00a0· SvelteKit\u00a0· ASP.NET Core', lenses: 'architect' },
+  { label: 'Preferred', value: 'Svelte\u00a0· SvelteKit\u00a0· ASP.NET\u00a0Core', lenses: 'architect' },
   { label: 'Infra', value: 'Kubernetes\u00a0· GitOps\u00a0· Terraform', lenses: 'operator' },
   { label: 'Cloud', value: 'AWS\u00a0· Azure', lenses: 'operator' },
   { label: 'Handle', value: 'datstarkey', lenses: '' },
