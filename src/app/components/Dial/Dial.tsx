@@ -157,7 +157,7 @@ export default function Dial() {
                 y1={-Math.cos(rad) * r1}
                 x2={Math.sin(rad) * r2}
                 y2={-Math.cos(rad) * r2}
-                stroke={major ? '#8c8c92' : '#36363b'}
+                stroke={major ? '#8c8c92' : '#2a2a2e'}
                 strokeWidth={major ? 1.6 : 1}
               />
             )

@@ -35,7 +35,7 @@ export default function Contact() {
                 aria-hidden="true"
               />
               <span className="etched col-start-2 sm:col-start-auto">{label}</span>
-              <span className="expanded col-span-2 col-start-2 row-start-2 break-all font-semibold text-ink text-[clamp(1.125rem,2.6vw,2rem)] tracking-[-0.01em] transition-colors group-hover:text-white sm:col-span-1 sm:col-start-auto sm:row-start-auto">
+              <span className="expanded col-span-2 col-start-2 row-start-2 [overflow-wrap:anywhere] font-semibold text-ink text-[clamp(1.125rem,2.6vw,2rem)] tracking-[-0.01em] sm:col-span-1 sm:col-start-auto sm:row-start-auto">
                 {value}
               </span>
               <ArrowUpRight
