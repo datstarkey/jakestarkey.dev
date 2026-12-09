@@ -9,8 +9,8 @@
 ## Structure
 - All source lives in `src/app/` (Next.js App Router)
 - Components: `src/app/components/<Name>/<Name>.tsx` (server components by default)
-- Client components need `'use client'` — currently `Dial`, `Sheen` and `StationRail`
-- Data: `src/data/profile.ts` (site metadata, links, dial lenses, spec plate) and `src/data/skills.ts`
+- Client components need `'use client'` — currently `Halftone` (canvas portrait) and `InkTabs`
+- Data: `src/data/profile.ts` (site metadata, links, lenses, colophon spec) and `src/data/skills.ts`
 - Product and design context for the impeccable skill: `PRODUCT.md`, `DESIGN.md`, `.impeccable/`
 - `tsconfig.json` only includes `src/app/**/*` and `src/data/**/*`
 

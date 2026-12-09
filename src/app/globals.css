@@ -1,51 +1,67 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-martian), ui-monospace, monospace;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, monospace;
 
-  --color-void: #050506;
-  --color-metal: #0b0b0c;
-  --color-plate: #131315;
-  --color-groove: #1c1c1f;
-  --color-edge: #2a2a2e;
-  --color-label: #8c8c92;
-  --color-ink: #e8e8ea;
-  --color-ink-2: #b6b6bb;
-  --color-alu: #d6d6d9;
-  --color-lamp: #ff5a1f;
+  --color-stock: #141312;
+  --color-rule: #4a453e;
+  --color-paper: #f2ede2;
+  --color-paper-2: #bdb6aa;
+  --color-paper-3: #8f887d;
+  --color-aqua: #5ec8e5;
+  --color-sunflower: #ffb511;
+  --color-coral: #ff7477;
+  --color-ink: var(--ink);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+:root {
+  --ink: var(--color-aqua);
+}
+
+:root[data-lens="cto"] {
+  --ink: var(--color-sunflower);
+}
+
+:root[data-lens="operator"] {
+  --ink: var(--color-coral);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: var(--color-void);
+    background-color: var(--color-stock);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .82 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color-scheme: dark;
-    scrollbar-color: var(--color-edge) var(--color-void);
+    scrollbar-color: var(--color-rule) var(--color-stock);
   }
 
   body {
-    color: var(--color-ink);
+    color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    caret-color: var(--color-lamp);
+    caret-color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    background: var(--color-lamp);
-    color: var(--color-void);
+    background: var(--ink);
+    color: var(--color-stock);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-lamp);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
+    border-radius: 2px;
   }
 
   a {
-    text-underline-offset: 0.25em;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -56,276 +72,176 @@
 }
 
 @layer components {
-  .chassis {
-    position: relative;
-    background-color: var(--color-metal);
+  .display {
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .headline {
+    font-weight: 700;
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  /* Riso flood: ink mottle, paper knockouts and density drift over a flat ink fill. */
+  .flood {
+    background-color: var(--ink);
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(180deg, #111113 0%, #0b0b0c 40%, #0a0a0b 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.06),
-      inset 0 0 0 1px #1d1d20,
-      0 30px 80px -30px rgb(0 0 0 / 0.9);
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .07 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .07 22 0 0 0 -17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
   }
 
-  .expanded {
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
+  /* Overprint: an ink copy of the text that prints off-register and springs true. */
+  .overprint {
+    position: relative;
+    isolation: isolate;
   }
 
-  .etched {
-    text-transform: uppercase;
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    font-size: 0.6875rem;
-    color: var(--color-label);
+  .overprint::before {
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: var(--ink);
+    white-space: pre-line;
+    pointer-events: none;
+    translate: 0 0;
   }
 
-  .groove {
-    height: 2px;
-    background: linear-gradient(180deg, #000 0 1px, rgb(255 255 255 / 0.045) 1px 2px);
-  }
-
-  .recess {
-    background: linear-gradient(180deg, #040405, #070708 30%, #08080a);
-    box-shadow:
-      inset 0 2px 10px rgb(0 0 0 / 0.95),
-      inset 0 0 0 1px #000,
-      0 1px 0 rgb(255 255 255 / 0.05);
-  }
-
-  .plate {
-    background-color: var(--color-plate);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.07),
-      inset 0 0 0 1px #222226,
-      0 1px 0 #000,
-      0 12px 30px -16px rgb(0 0 0 / 0.9);
-  }
-
-  .lamp {
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: #1e1e21;
-    box-shadow:
-      inset 0 1px 1px rgb(0 0 0 / 0.9),
-      0 1px 0 rgb(255 255 255 / 0.05);
-    transition:
-      background-color 180ms,
-      box-shadow 180ms;
-  }
-
-  .lamp[data-on="true"] {
-    background: var(--color-lamp);
-    box-shadow:
-      0 0 10px 1px rgb(255 90 31 / 0.55),
-      inset 0 -1px 1px rgb(0 0 0 / 0.3);
-  }
-
-  [data-lenses] .lens-mark {
-    transition: color 260ms;
-  }
-
-  :root[data-lens="architect"] [data-lenses~="architect"] .lens-mark,
-  :root[data-lens="cto"] [data-lenses~="cto"] .lens-mark,
-  :root[data-lens="operator"] [data-lenses~="operator"] .lens-mark {
-    color: var(--color-ink);
-  }
-
-  :root[data-lens="architect"] [data-lenses~="architect"] .lamp,
-  :root[data-lens="cto"] [data-lenses~="cto"] .lamp,
-  :root[data-lens="operator"] [data-lenses~="operator"] .lamp {
-    background: var(--color-lamp);
-    box-shadow:
-      0 0 10px 1px rgb(255 90 31 / 0.55),
-      inset 0 -1px 1px rgb(0 0 0 / 0.3);
-  }
-
-  .key {
+  .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 3rem;
-    padding: 0 1.375rem;
-    border-radius: 6px;
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border-radius: 3px;
     font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-ink);
-    background: linear-gradient(180deg, #1d1d20, #131315);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.09),
-      inset 0 0 0 1px #2a2a2e,
-      0 1px 0 #000,
-      0 8px 16px -8px rgb(0 0 0 / 0.9);
+    font-size: 1rem;
+    letter-spacing: -0.01em;
     transition:
-      transform 120ms var(--ease-out-expo),
-      box-shadow 120ms,
-      background 180ms,
-      color 180ms;
+      background-color 160ms,
+      color 160ms,
+      border-color 160ms,
+      transform 220ms var(--ease-out-expo);
   }
 
-  .key:hover {
-    background: linear-gradient(180deg, #232327, #161618);
+  .btn:active {
+    transform: scale(0.97);
+    transition-timing-function: var(--ease-out-expo);
   }
 
-  .key:active {
-    transform: translateY(1px);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.05),
-      inset 0 0 0 1px #2a2a2e,
-      0 0 0 #000,
-      0 3px 6px -4px rgb(0 0 0 / 0.9);
+  .btn svg {
+    transition: transform 260ms var(--ease-out-expo);
   }
 
-  .key-alu {
-    color: #0b0b0c;
-    text-shadow: 0 1px 0 rgb(255 255 255 / 0.35);
-    background: linear-gradient(180deg, #e4e4e7, #b9b9be);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.7),
-      inset 0 -1px 0 rgb(0 0 0 / 0.25),
-      0 1px 0 #000,
-      0 10px 20px -10px rgb(0 0 0 / 0.95);
+  .btn:hover svg {
+    transform: translate(2px, -2px);
   }
 
-  .key-alu:hover {
-    background: linear-gradient(180deg, #f0f0f2, #c6c6ca);
+  .btn-paper {
+    background: var(--color-paper);
+    color: var(--color-stock);
   }
 
-  .key .lamp {
-    margin-left: 0.25rem;
+  .btn-paper:hover {
+    background-color: var(--ink);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .07 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .07 22 0 0 0 -17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
   }
 
-  .key:hover .lamp,
-  .key:focus-visible .lamp {
-    background: var(--color-lamp);
-    box-shadow: 0 0 10px 1px rgb(255 90 31 / 0.55);
+  .btn-line {
+    border: 1.5px solid var(--color-paper-3);
+    color: var(--color-paper);
   }
 
-  .sheen {
-    position: absolute;
-    left: -450px;
-    top: -450px;
-    width: 900px;
-    height: 900px;
-    border-radius: 9999px;
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.075), transparent);
-    mix-blend-mode: screen;
-    opacity: 0;
-    transition: opacity 600ms;
-    will-change: transform;
+  .btn-line:hover {
+    border-color: var(--ink);
   }
 
-  @media (hover: none) {
-    .sheen {
-      display: none;
+  [data-lenses] {
+    --tint: color-mix(in oklab, var(--ink) 28%, var(--color-paper-3));
+
+    & .lens-rule {
+      transform-origin: left;
+      background: var(--color-rule);
+    }
+
+    & .lens-text,
+    & .lens-item,
+    & .lens-first {
+      color: var(--tint);
+    }
+
+    & .lens-dot {
+      background: var(--tint);
     }
   }
 
-  .etch-track {
-    position: absolute;
-    inset: -6% 0;
-    pointer-events: none;
-    transform: translateX(-100%);
-    opacity: 0;
-  }
+  :root[data-lens="architect"] [data-lenses~="architect"],
+  :root[data-lens="cto"] [data-lenses~="cto"],
+  :root[data-lens="operator"] [data-lenses~="operator"] {
+    & .lens-rule {
+      background: var(--ink);
+    }
 
-  .etch-track::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: 2px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, #fff, var(--color-lamp) 70%, #fff);
-    box-shadow:
-      0 0 3px #fff,
-      0 0 18px 4px rgb(255 90 31 / 0.55);
+    & .lens-text {
+      color: var(--ink);
+    }
+
+    & .lens-item {
+      color: var(--color-paper-2);
+    }
+
+    & .lens-first {
+      color: var(--color-paper);
+    }
+
+    & .lens-dot {
+      background: var(--ink);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .etch {
-      animation:
-        etch 1150ms cubic-bezier(0.65, 0, 0.35, 1) 200ms both,
-        cool 2200ms var(--ease-out-expo) 200ms both;
+    .overprint::before {
+      animation: register 900ms var(--ease-press) var(--d, 300ms) both;
     }
 
-    .etch-track {
-      animation: laser 1150ms cubic-bezier(0.65, 0, 0.35, 1) 200ms both;
+    .print-in {
+      animation: print-in 560ms var(--ease-out-expo) both;
+    }
+
+    :root[data-lens="architect"] [data-lenses~="architect"] .lens-rule,
+    :root[data-lens="cto"] [data-lenses~="cto"] .lens-rule,
+    :root[data-lens="operator"] [data-lenses~="operator"] .lens-rule {
+      animation: print-rule 520ms var(--ease-out-expo) both;
     }
   }
 
-  @keyframes etch {
+  @keyframes register {
     from {
-      clip-path: inset(-10% 100% -10% 0);
-    }
-    to {
-      clip-path: inset(-10% 0 -10% 0);
+      translate: 9px -5px;
     }
   }
 
-  @keyframes cool {
-    from {
-      color: #fff;
-      text-shadow: 0 0 22px rgb(255 90 31 / 0.6);
-    }
-  }
-
-  @keyframes laser {
-    0% {
-      transform: translateX(-100%);
-      opacity: 1;
-    }
-    92% {
-      opacity: 1;
-    }
-    100% {
-      transform: translateX(0);
-      opacity: 0;
-    }
-  }
-
-  .boot {
-    animation: boot 900ms var(--ease-out-expo) both;
-    animation-delay: var(--d, 0ms);
-  }
-
-  @keyframes boot {
-    from {
-      opacity: 0;
-      filter: blur(8px);
-      transform: translateY(6px);
-    }
-  }
-
-  .reveal {
-    animation: reveal 420ms var(--ease-out-expo) both;
-  }
-
-  @keyframes reveal {
+  @keyframes print-in {
     from {
       clip-path: inset(0 0 100% 0);
-      filter: blur(6px);
-      opacity: 0.3;
+      translate: 6px -3px;
     }
     to {
       clip-path: inset(0 0 0 0);
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .boot,
-    .reveal {
-      animation: none;
+  @keyframes print-rule {
+    from {
+      transform: scaleX(0);
     }
   }
 }

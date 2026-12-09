@@ -86,10 +86,3 @@ export const preferred = new Set([
   'GitOps',
   'Terraform',
 ])
-
-export const stations = [
-  { id: 'top', label: 'Instrument' },
-  { id: 'profile', label: 'Profile' },
-  { id: 'systems', label: 'Systems' },
-  { id: 'contact', label: 'Contact' },
-]

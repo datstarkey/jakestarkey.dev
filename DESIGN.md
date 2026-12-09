@@ -1,274 +1,229 @@
 ---
 name: jakestarkey.dev
-description: One machined black instrument; turn the dial to read Jake Starkey as architect, CTO or operator.
+description: A small-run risograph zine printed on black stock; pick a facet and the page prints in its ink.
 colors:
-  void: "#050506"
-  metal: "#0b0b0c"
-  plate: "#131315"
-  groove: "#1c1c1f"
-  edge: "#2a2a2e"
-  label: "#8c8c92"
-  ink-2: "#b6b6bb"
-  alu: "#d6d6d9"
-  ink: "#e8e8ea"
-  lamp: "#ff5a1f"
+  aqua: "#5ec8e5"
+  sunflower: "#ffb511"
+  coral: "#ff7477"
+  stock: "#141312"
+  rule: "#4a453e"
+  paper: "#f2ede2"
+  paper-2: "#bdb6aa"
+  paper-3: "#8f887d"
 typography:
   display:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 7.2vw, 6rem)"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(3.25rem, 6.6vw, 6rem)"
     fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 125"
+    lineHeight: 0.92
+    letterSpacing: "-0.035em"
+    fontVariation: "'opsz' 96"
   headline:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 3.6vw, 3.25rem)"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 4.4vw, 4rem)"
     fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 125"
-  output:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.125rem, 2.6vw, 2rem)"
-    fontWeight: 600
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 125"
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+    fontVariation: "'opsz' 72"
   title:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, 2.3vw, 2rem)"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
-    fontVariation: "'wdth' 125"
-  lede:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 1.4vw, 1.25rem)"
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+    fontVariation: "'opsz' 72"
+  lead:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 1.5vw, 1.3125rem)"
     fontWeight: 500
-  body:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.75
-  body-sm:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
     lineHeight: 1.375
-  key:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
-    letterSpacing: "0.14em"
-    fontVariation: "'wdth' 125"
+  body:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.7
   label:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.6875rem"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 600
-    letterSpacing: "0.16em"
-    fontVariation: "'wdth' 125"
-  data:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "0.8125rem"
+    lineHeight: 1.375
+  colophon:
+    fontFamily: "Spline Sans Mono, ui-monospace, monospace"
+    fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.375
 rounded:
-  plate-sm: "6px"
-  readout: "10px"
-  plate: "12px"
-  chassis: "16px"
-  round: "9999px"
+  focus: "2px"
+  button: "3px"
+  dot: "9999px"
 spacing:
   gutter-sm: "20px"
   gutter-md: "40px"
   gutter-lg: "56px"
-  rail-gap: "48px"
-  rail: "160px"
   section: "96px"
   section-lg: "128px"
-  container: "1440px"
+  measure: "1440px"
 components:
-  key:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.ink}"
-    typography: "{typography.key}"
-    rounded: "{rounded.plate-sm}"
-    padding: "0 22px"
+  button-paper:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.stock}"
+    typography: "{typography.label}"
+    rounded: "{rounded.button}"
+    padding: "0 24px"
+    height: "52px"
+  button-paper-hover:
+    backgroundColor: "{colors.aqua}"
+    textColor: "{colors.stock}"
+  button-line:
+    backgroundColor: "transparent"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.button}"
+    padding: "0 24px"
+    height: "52px"
+  ink-tab:
+    backgroundColor: "transparent"
+    textColor: "{colors.paper-2}"
+    typography: "{typography.label}"
+    padding: "0 16px"
     height: "48px"
-  key-alu:
-    backgroundColor: "{colors.alu}"
-    textColor: "{colors.metal}"
-    typography: "{typography.key}"
-    rounded: "{rounded.plate-sm}"
-    padding: "0 22px"
-    height: "48px"
-  lamp:
-    backgroundColor: "{colors.groove}"
-    rounded: "{rounded.round}"
-    size: "6px"
-  lamp-on:
-    backgroundColor: "{colors.lamp}"
-    rounded: "{rounded.round}"
-    size: "6px"
-  spec-plate:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.plate}"
-    padding: "28px 32px 24px"
-  channel-plate:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.label}"
-    typography: "{typography.label}"
-    rounded: "{rounded.plate-sm}"
-    padding: "12px 14px"
-    height: "64px"
-  readout:
-    backgroundColor: "{colors.void}"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.readout}"
-    padding: "20px 24px 22px"
-    width: "416px"
-  detent:
-    textColor: "{colors.label}"
-    typography: "{typography.label}"
-    padding: "0 8px"
-    height: "44px"
-  detent-active:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-  station-link:
-    textColor: "{colors.label}"
-    typography: "{typography.label}"
-  station-link-active:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
+  ink-tab-selected:
+    backgroundColor: "{colors.aqua}"
+    textColor: "{colors.stock}"
+  back-cover:
+    backgroundColor: "{colors.aqua}"
+    textColor: "{colors.stock}"
+    padding: "128px 56px"
 ---
 
 # Design System: jakestarkey.dev
 
 ## Overview
 
-**Creative North Star: "The Machined Instrument"**
+**Creative North Star: "The Night Press"**
 
-The whole page is one object: a slab of bead-blasted black anodised aluminium, milled, fastened at the corners and lit by a single indicator lamp. Nothing floats above it. Sections are stations cut into the same chassis, separated by milled grooves, labelled on a strict left margin rail. Depth comes from the metal itself: inset recesses, 1px chamfer highlights along top edges, and a soft pointer-following sheen across the surface.
+The page is a small-run risograph zine pulled on warm black stock. Text is opaque white ink; colour comes from three riso drums, one per facet of Jake (Architect, CTO, Operator), and only the live drum prints. When it prints, it owns whole regions: the halftone portrait and the back cover flood. Everything else stays in white ink and screened-back tints, so colour always means "this is the facet you are reading".
 
-Hierarchy is carried by scale contrast in one expanded grotesk, not by boxes. Display type is huge, extra-bold and widened to 125%; labels are tiny, widened, tracked and "laser-etched" in a mid grey. Between them sits plain, readable body copy. Data sits in Martian Mono on the spec plate. The one colour is the indicator orange, and it only ever marks what is live right now.
+It is friendly, warm and a little techy without reaching for terminal or neon tropes. The printing metaphor runs through materials (paper tooth, ink mottle, halftone screens, registration marks, print rules, a colophon) and through motion: every state change is a print pass that lands slightly off-register and springs true, never a fade. Density is calm and editorial, with generous section spacing and one big flashy object, the live halftone portrait.
 
-The signature is the knurled dial: dragging, arrow keys or a click on a detent springs it into ARCHITECT, CTO or OPERATOR, and the lens it selects lights the matching spec rows and stack channels across the page. The page refuses the dark-dev-portfolio template of terminal snippets, neon accents and skill-card grids.
+The retired "Machined Instrument" metal world (dial, aluminium, indicator lamp) is the confirmed anti-reference.
 
 **Key Characteristics:**
-- Total material coverage: every surface is metal (chassis, plate, recess), never flat colour.
-- Near-neutral blacks with no blue cast.
-- One expanded grotesk at extreme scale contrast; hierarchy without cards.
-- A single orange lamp that lights only the live element.
-- Physical controls: push-keys that depress 1px, a sprung dial, lamps that glow.
-- Motion as power-on and mechanism: etch, boot, sweep, spring, reveal.
+- Warm black stock carrying one layer of paper tooth (fine warm fractal noise at 10% alpha); speckle and mottle belong to ink floods, not the stock.
+- One live ink at a time, swapped by setting `data-lens` on `<html>`; every ink surface reads `--ink`.
+- Bricolage Grotesque for everything people read; Spline Sans Mono only for colophon data.
+- Square print geometry: hairline rules, square tab cells, 3px button corners, round dots only as bullets.
+- Motion is mechanical registration (off-register, then snap), and reduced motion gets instant states.
 
 ## Colors
 
-A graphite ramp of neutral, very slightly warm-free blacks and greys, plus one indicator orange.
+Warm black stock, three warm-ish white inks for text hierarchy, and three saturated riso inks of which exactly one is live.
 
 ### Primary
-- **Indicator Orange** (lamp): the lit state only. Active lamps (current dial detent, current station, lens-matched spec rows and channels, hovered key and contact row), the dial pointer bead, the focus ring, text selection and the caret. Always paired with its glow when lit.
+- **Riso Aqua** (aqua): the default live ink and the Architect facet. Prints the portrait's ink screen, the selected tab, readout headline, active stack rules and the back-cover flood.
 
 ### Secondary
-- **Raw Aluminium** (alu): the unanodised metal. The primary key's face and the "preferred" dot in the stack strip. It reads as material, not as an accent colour.
+- **Riso Sunflower** (sunflower): the CTO facet's ink. Same roles as Aqua when `data-lens="cto"`; never shown alongside another ink except as a tab-hover swatch.
+
+### Tertiary
+- **Riso Coral** (coral): the Operator facet's ink. Same roles when `data-lens="operator"`.
 
 ### Neutral
-- **Void** (void): page ground outside the chassis, recess floors, the dial bezel, fastener rims.
-- **Anodised Black** (metal): the chassis face and the text colour on the aluminium key.
-- **Plate Black** (plate): fastened nameplates (spec plate, channel plates) and the black key face.
-- **Milled Groove** (groove): unlit lamps and fastener heads.
-- **Chamfer Edge** (edge): 1px key outlines, unlit list dots, the scrollbar thumb.
-- **Etch Grey** (label): etched labels, detents, rail links, non-preferred stack items, arrow icons at rest.
-- **Soft Ink** (ink-2): body copy and readout lines.
-- **Ink** (ink): display and headline type, emphasised words, active labels.
+- **Night Stock** (stock): the page ground and the text colour on any ink flood. Also `theme-color`.
+- **Press Rule** (rule): 1px print rules, tab-strip borders, inactive stack rules, scrollbar thumb.
+- **White Ink** (paper): headings, primary body emphasis, the primary button fill.
+- **Half-Tone White** (paper-2): running body copy, nav links, unselected tab labels, highlight dots.
+- **Screen White** (paper-3): colophon labels, footer, outline-button stroke, unselected tab swatch.
 
 ### Named Rules
-**The One Lamp Rule.** Indicator Orange appears only on the element that is live: selected, current, matched by the active lens, hovered or focused. It is never decoration, never a heading colour, never a background fill.
+**The One Drum Rule.** Only the live ink prints in colour. `--ink` resolves to aqua, sunflower or coral from `:root[data-lens]`; components use `--ink` (`bg-ink`, `text-ink`, `.flood`), never a facet colour directly. The tab swatches are the single exception, because they preview the ink before it is picked.
 
-**The Neutral Black Rule.** Blacks stay neutral (hue-free greys around #050506 to #2a2a2e). No blue-black, no navy.
+**The Screen-Back Rule.** Content tied to a facet that is not live prints as a tint, `color-mix(in oklab, var(--ink) 28%, paper-3)`, not hidden and not greyed to stock. When its facet goes live it prints at full ink with a rule that draws in from the left.
+
+**The Flood Owns The Region Rule.** When ink prints a surface, it takes the whole region edge to edge (the back cover, the selected tab cell) with the `.flood` texture: ink mottle, paper knockouts and density drift over flat ink. Text on a flood is stock, never white.
 
 ## Typography
 
-**Display Font:** Archivo, variable, width axis at 125 (with ui-sans-serif, system-ui)
-**Body Font:** Archivo at normal width (same family)
-**Label/Mono Font:** Martian Mono (with ui-monospace), for spec values only
+**Display Font:** Bricolage Grotesque (variable, `opsz` and `wdth` axes; fallback ui-sans-serif, system-ui)
+**Body Font:** Bricolage Grotesque
+**Label/Mono Font:** Spline Sans Mono (colophon data only)
 
-**Character:** One grotesk stretched two ways: widened and extra-bold for the engraved display, widened, tiny and tracked for etched labels, normal width for reading. Mono is reserved for machine data.
+**Character:** One grotesque with visible ink traps does both the shouting and the reading, so the page feels hand-pulled but consistent. Large sizes run heavy and tight with the optical-size axis pushed up; the mono appears only where the zine lists its printing facts.
 
 ### Hierarchy
-- **Display** (800, clamp(3rem, 7.2vw, 6rem), 0.9 to 0.92, uppercase, wdth 125): the name in the hero and the contact call, which echoes it as the close. Two per page; the only uppercase headings.
-- **Headline** (700, clamp(2rem, 3.6vw, 3.25rem), 1.05, mixed case, wdth 125, balanced, 16ch to 18ch): one per middle station (profile, systems).
-- **Output** (600, clamp(1.125rem, 2.6vw, 2rem), wdth 125): contact output values.
-- **Title** (700, 1.125rem, 1.25, wdth 125, balanced): the readout headline.
-- **Lede** (500, clamp(1.0625rem, 1.4vw, 1.25rem)): the one-line role under the name.
-- **Body** (400, 1.0625rem, 1.7 to 1.75): prose, capped at 48ch to 62ch.
-- **Body small** (400, 0.9375rem): stack items and station notes. Readout lines run at 0.875rem/1.5.
-- **Key** (600, 0.75rem, 0.14em, uppercase, wdth 125): push-key legends.
-- **Label** (600, 0.6875rem, 0.16em, uppercase, wdth 125, Etch Grey): every etched label: header, rail, detents, spec keys, channel titles, contact field names, footer.
-- **Data** (Martian Mono 400, 0.8125rem, snug): spec plate values.
+- **Display** (800, clamp(3.25rem, 6.6vw, 6rem), 0.92): the cover name and the back-cover "Let's talk." (there it scales on 8vw). Only two per page.
+- **Headline** (700, clamp(2.25rem, 4.4vw, 4rem), 1.02): section heads, balanced, max 14 to 16ch.
+- **Title** (700, clamp(1.5rem, 2.3vw, 2rem)): the facet readout line in live ink; the same headline cut sizes the back-cover contact values (clamp(1.375rem, 3vw, 2.5rem)).
+- **Lead** (500, clamp(1.125rem, 1.5vw, 1.3125rem), snug): the role line under the name, max 40ch.
+- **Body** (400, 1.125rem, 1.7): bio paragraphs in paper-2, max 62ch; secondary body runs 1.0625rem relaxed.
+- **Label** (600, 0.9375rem): wordmark, nav, tabs, stack column heads at 1.0625rem.
+- **Colophon** (mono 400, 0.875rem, snug): the spec values in the colophon list only.
 
 ### Named Rules
-**The Scale Contrast Rule.** Hierarchy comes from the jump between 6rem display and 0.6875rem label, not from containers, colour or weight ladders in between.
+**The Colophon-Only Mono Rule.** Spline Sans Mono sets colophon data and nothing else: no mono headings, buttons, tags or labels.
 
-**The Etched Label Rule.** A label is always expanded, uppercase, tracked 0.14em to 0.16em and Etch Grey; it turns Ink when its element is live. A label names a control, field or plate. It is never a kicker above a heading.
+**The Sentence Case Rule.** All type is sentence case with negative tracking at size; no uppercase tracked labels anywhere in the system.
 
 ## Layout
 
-One rounded chassis inset from the viewport by 6px, 12px, then 16px (mobile, sm, lg). Inside it, a centred container of at most 1440px with side gutters of 20px, 40px and 56px. From lg (1024px), a 160px station rail column sits left of the content with a 48px gap; the rail is sticky and hidden below lg. Content uses a 12-column grid at lg: hero 7/5 (type/dial), profile 6/6 with the spec plate first on desktop and prose first on mobile, headline rows 7/5. The hero fills the small viewport height (100svh). Stations are separated by grooves and padded 96px vertically, 128px from lg (contact 144px). The stack strip runs 2, 3, then 6 columns (base, md, xl), divided by milled vertical seams rather than gaps. Breakpoints are Tailwind defaults (640, 768, 1024, 1280).
+A 12-column grid inside a 1440px measure, with gutters of 20px (mobile), 40px (sm) and 56px (lg). Sections breathe at 96px vertical padding, 128px at lg. The cover is full-height on desktop: the portrait takes 5 columns edge to edge with no gutter and the copy takes 7, with the display name pulled 18% back over the portrait edge to overprint it. Below lg the portrait sits on top at 46svh (max 34rem), masked to fade in from the top under the header (which overlays it, inset 40px at the sides and 32px from the top), and everything else stacks.
+
+Inner sections pair a 7-column reading column with a 4-column aside starting at column 9 (bio and colophon), or a 7/5 heading-and-note row above a full-width index. The stack index reflows 2, 3, then 6 columns (md, xl). The back cover is a full-bleed flood with the same inner measure.
+
+**The One Axis Rule.** Load and reveals print down one axis, top to bottom: white layer, ink pass, then text. Do not introduce side-entering or staggered-grid reveals.
 
 ## Elevation & Depth
 
-Depth is milled, not lifted. Surfaces sit in the metal: recesses are cut in with dark inset shadows and a 1px highlight on their lower lip; plates and keys sit proud with a 1px top chamfer highlight, a 1px black outline and a short, tight drop. The chassis carries a fine fractal-noise grain (bead-blast) and a long, soft ambient shadow onto the void. Grooves are 2px lines: 1px black over 1px faint white. Light is the only glow: the lit lamp, the dial bead and a pointer-following radial sheen (screen blend, hidden on touch). Exact shadow stacks are in `.impeccable/design.json`.
+The system is flat. There are no box-shadows. Depth comes from print layering: the paper tooth on the stock, ink floods that sit "on" the paper with mottle and knockouts, the two-layer halftone (white highlight screen at 45°, ink screen at 15°), and overprint, where an ink copy of display text sits under the white ink and registers into place.
 
-### Named Rules
-**The Chamfer Rule.** Every raised surface has a 1px inset top highlight (white at 6% to 9%) and a 1px dark outline. Every recessed surface has a dark inner shadow and a 1px light lower lip.
-
-**The No Float Rule.** Nothing hovers. Drops stay tight and negative-spread (for example 0 8px 16px -8px); there are no blurred card shadows and no hard offset shadows.
+**The Paper Not Glass Rule.** Depth is ink on paper. No shadows, blur, glass, glow or gradients beyond the grain textures and the mobile portrait mask.
 
 ## Shapes
 
-Machined corners, small and consistent: 6px on keys and channel plates, 10px on the readout window, 12px on the spec plate and mobile chassis, 16px on the chassis from sm. Lamps, list dots, fasteners and the dial are perfect circles. Hexagon-socket fasteners pin the chassis corners, the spec plate corners and the footer. Edges are drawn with box-shadow chamfers, not CSS borders, except the 1px black seams between spec rows and stack columns.
+Print geometry is square. Rules are 1px hairlines (stack column rules are 4px round-ended bars); tab cells are square, bordered in 1.5px rule; the outline button stroke is 1.5px. Buttons carry a barely-softened 3px corner. Round geometry is reserved for dots: 6 to 8px bullets and "first choice" markers in ink. Registration marks (a 6-radius circle with a full crosshair, 16 to 20px) sit at the four corners of the cover and the back cover, in paper-2 on stock or 70% stock on a flood.
 
 ## Components
 
-### Buttons (push-keys)
-- **Shape:** gently machined corners (6px), 48px tall, 22px side padding, expanded uppercase legend.
-- **Key (black):** Plate Black gradient face, Ink legend, chamfer highlight and 1px Chamfer Edge outline. Can carry a lamp at its trailing edge that lights on hover and focus.
-- **Key Alu (primary):** raw aluminium gradient face, Anodised Black legend with a 1px white text-shadow, stronger top highlight. One per view: the Starkey Digital action.
-- **Hover / Focus / Active:** hover brightens the face gradient; press drops the key 1px and collapses its shadow (120ms, ease-out-expo); focus draws a 1px orange outline offset 3px.
+### Buttons
+Hand-pulled and confident: a solid white-ink plate or a stroked outline.
+- **Shape:** gently squared (3px), min height 52px, 24px horizontal padding, label-weight 1rem text, 10px icon gap.
+- **Paper (primary):** white ink plate with stock text. On hover the plate becomes a live-ink flood.
+- **Line (secondary):** transparent with a 1.5px paper-3 stroke and white text; on hover the stroke takes the live ink.
+- **States:** press scales to 0.97 on the expo ease; a trailing arrow nudges 2px up-right on hover. Focus is the global 2px live-ink outline at 3px offset.
 
-### Status Lamp
-- **Style:** 6px circle, Milled Groove, inset dark shadow. **On:** Indicator Orange with a 10px glow. Transitions 180ms. Used beside detents, rail links, channel titles, contact rows and inside keys.
+### Ink Tabs (signature)
+The facet control: a three-cell strip, max 30rem, bordered in 1.5px rule with 1.5px dividers, each cell 48px high.
+- **Unselected:** paper-2 label with an empty 14px square swatch in paper-3; on hover or focus the swatch fills with that tab's own ink.
+- **Selected:** the cell floods with the live ink, label in stock, swatch filled stock.
+- **Behaviour:** ARIA tablist with arrow, Home and End keys. Selecting sets `data-lens` on `<html>`, so the whole page re-inks. The readout below prints in with a top-down clip and a 6px off-register nudge.
 
-### Cards / Containers (plates and recesses)
-- **Spec plate:** Plate Black with grain, 12px corners, four corner fasteners, an etched centred title, rows of etched key and mono value split by 1px black seams with a faint highlight. Rows bound to a lens light their label and lamp.
-- **Channel plate:** small 6px plate heading each stack column: lamp plus etched title, 64px min height.
-- **Readout window:** recessed smoked glass, 10px corners, glass sheen overlay, Title headline and Soft Ink lines; content swaps with a clip and blur reveal.
+### Halftone Portrait (signature)
+A canvas two-layer halftone of the photo: white highlights on a 45° screen, live ink on a 15° screen, dot size driven by luminance with slight grain. On a facet change the ink layer sweeps on top to bottom (1100ms) off-register and settles true. The pointer swells dots under it like a loupe. Reduced motion draws final states instantly. A grayscale `<img>` is the no-canvas fallback.
 
-### Navigation (station rail)
-- Sticky left rail, lg and up only. Etched links with a lamp; the current station turns Ink and lights its lamp, tracked by scroll position.
+### Colophon
+A definition list with a 6.5rem label column (paper-3, 0.9375rem) and mono values in paper. Each row has a 1px top rule; rows tied to a facet re-ink their rule when that facet is live.
 
-### Contact outputs
-- Full-width rows between grooves: lamp, etched field name, Output-size value, arrow. Hover lights the lamp and nudges the arrow up and right (300ms).
+### Stack Index
+Columns headed by a 4px rule bar and a label-weight title, items at 0.9375rem. Live-facet columns print title and rule in ink; others screen back to the tint. Preferred items carry an 8px ink dot and white text.
 
-### The Dial (signature)
-- A knurled steel knob (repeating conic gradient) on a recessed bezel, a concentric-turned cap, a recessed pointer with an orange bead, a fixed glint, 33 ticks over a 156-degree arc with majors at the three detents, and etched detent buttons around it. Size clamp(12rem, 22vw, 20rem). It turns by drag, arrow keys, Home/End or a detent click, settles on a spring (stiffness 240, damping 19) and sets `data-lens` on the root, which lights every element bound to that lens. On load it sweeps in from -100 degrees with a slight overshoot. Reduced motion snaps.
+### Back Cover
+A full-bleed ink flood with stock text, corner registration marks, a display headline, and a ruled contact list (rules at 25% stock). Each row is a label, a headline-cut value, and a 28px arrow that nudges up-right on hover. Selection inverts to stock ground with ink text.
+
+### Navigation
+A wordmark and a short anchor list in label type, paper-2, white and underlined on hover; on mobile only the external GitHub link stays visible. External links carry a small up-right arrow icon.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every surface on metal: chassis, plate or recess, with grain and chamfer edges.
-- **Do** light Indicator Orange only on the live element, always with its glow.
-- **Do** set labels in the etched style (0.6875rem, 600, 0.16em, uppercase, wdth 125) and switch them to Ink when live.
-- **Do** separate stations with 2px grooves and station names on the left rail, not with boxed sections.
-- **Do** make controls physical: 1px press travel, sprung settling, lamp feedback.
-- **Do** give reduced-motion users instant states for etch, boot, reveal, sweep and dial.
+- **Do** route every ink colour through `--ink` so a facet switch re-inks the page in one move.
+- **Do** make state changes print passes: off-register by a few px (9px/-5px for overprint, 6px/-3px for print-in), then spring or ease true on `cubic-bezier(0.34, 1.4, 0.5, 1)` or `cubic-bezier(0.16, 1, 0.3, 1)`.
+- **Do** set text on ink floods in stock, and draw focus rings in live ink (stock on a flood).
+- **Do** keep reduced motion as instant final states, not shortened animations.
+- **Do** use 1px print rules and registration marks as the structural ornaments.
 
 ### Don't:
-- **Don't** add a second accent colour or use orange for headings, fills or decoration.
-- **Don't** use blue-tinted blacks or navy.
-- **Don't** wrap content in floating cards or use blurred, lifted card shadows; plates are fastened nameplates, used for the spec sheet and channel headings.
-- **Don't** use terminal snippets, neon glows or a grid of skill cards.
-- **Don't** put a kicker or eyebrow label above a headline.
-- **Don't** use more than one raw-aluminium key in a view.
+- **Don't** print two riso inks as colour on one surface; the inactive facets screen back, they do not print.
+- **Don't** fade between states; use a print pass or an instant change.
+- **Don't** add shadows, glass, glow, neon or terminal styling; this is ink on paper.
+- **Don't** use mono outside the colophon or uppercase tracked labels anywhere.
+- **Don't** reach for rounded cards, circle avatars or skill-card grids; content sits on the stock between rules.
+- **Don't** bring back the retired machined-metal vocabulary (dials, aluminium plates, indicator lamps).
