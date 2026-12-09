@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Martian_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Spline_Sans_Mono } from 'next/font/google'
 import { links, site } from '@/data/profile'
 import './globals.css'
 
-const archivo = Archivo({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
+  axes: ['opsz', 'wdth'],
+  variable: '--font-bricolage',
   display: 'swap',
 })
 
-const martian = Martian_Mono({
+const splineMono = Spline_Sans_Mono({
   subsets: ['latin'],
-  variable: '--font-martian',
+  variable: '--font-spline-mono',
   display: 'swap',
 })
 
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0b0b0c',
+  themeColor: '#141312',
 }
 
 const person = {
@@ -63,7 +63,11 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-lens="architect" className={`${archivo.variable} ${martian.variable}`}>
+    <html
+      lang="en"
+      data-lens="architect"
+      className={`${bricolage.variable} ${splineMono.variable}`}
+    >
       <body>
         {children}
         <script
