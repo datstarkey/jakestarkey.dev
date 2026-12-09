@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface Screen {
   x: Float32Array
@@ -47,7 +47,7 @@ function buildScreen(
   const cos = Math.cos(angle)
   const sin = Math.sin(angle)
   const reach = Math.hypot(w, h)
-  const max = Math.ceil((reach / pitch) ** 2)
+  const max = Math.ceil(reach / pitch + 2) ** 2
   const x = new Float32Array(max)
   const y = new Float32Array(max)
   const r = new Float32Array(max)
@@ -71,6 +71,7 @@ function buildScreen(
 
 export default function Halftone({ src, label }: { src: string; label: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -237,7 +238,10 @@ export default function Halftone({ src, label }: { src: string; label: string })
       state.inkStart = now + 280
       state.inkWas = ''
       layout()
-      canvas.dataset.ready = 'true'
+      setStatus('ready')
+    }
+    img.onerror = () => {
+      if (!disposed) setStatus('failed')
     }
     img.src = src
 
@@ -268,7 +272,22 @@ export default function Halftone({ src, label }: { src: string; label: string })
           className="absolute inset-0 h-full w-full object-cover grayscale"
         />
       </noscript>
-      <canvas ref={canvasRef} role="img" aria-label={label} className="block h-full w-full" />
+      {status === 'failed' ? (
+        // biome-ignore lint/performance/noImgElement: plain fallback when the canvas source fails to load
+        <img
+          src={src}
+          alt={label}
+          className="absolute inset-0 h-full w-full object-cover grayscale"
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          role={status === 'ready' ? 'img' : undefined}
+          aria-label={status === 'ready' ? label : undefined}
+          aria-hidden={status === 'ready' ? undefined : true}
+          className="block h-full w-full"
+        />
+      )}
     </div>
   )
 }

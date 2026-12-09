@@ -5,7 +5,7 @@ import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  axes: ['opsz', 'wdth'],
+  axes: ['opsz'],
   variable: '--font-bricolage',
   display: 'swap',
 })

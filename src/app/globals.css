@@ -95,11 +95,6 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
   }
 
-  .rule {
-    height: 1px;
-    background: var(--color-rule);
-  }
-
   /* Overprint: an ink copy of the text that prints off-register and springs true. */
   .overprint {
     position: relative;
@@ -107,7 +102,7 @@
   }
 
   .overprint::before {
-    content: attr(data-text);
+    content: attr(data-text) / "";
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -193,7 +188,6 @@
   :root[data-lens="operator"] [data-lenses~="operator"] {
     & .lens-rule {
       background: var(--ink);
-      animation: print-rule 520ms var(--ease-out-expo) both;
     }
 
     & .lens-text {
@@ -221,6 +215,12 @@
     .print-in {
       animation: print-in 560ms var(--ease-out-expo) both;
     }
+
+    :root[data-lens="architect"] [data-lenses~="architect"] .lens-rule,
+    :root[data-lens="cto"] [data-lenses~="cto"] .lens-rule,
+    :root[data-lens="operator"] [data-lenses~="operator"] .lens-rule {
+      animation: print-rule 520ms var(--ease-out-expo) both;
+    }
   }
 
   @keyframes register {
@@ -242,12 +242,6 @@
   @keyframes print-rule {
     from {
       transform: scaleX(0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :root [data-lenses] .lens-rule {
-      animation: none;
     }
   }
 }

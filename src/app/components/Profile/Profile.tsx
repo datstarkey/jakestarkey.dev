@@ -40,13 +40,10 @@ export default function Profile() {
             {spec.map(({ label, value, lenses }) => (
               <div
                 key={label}
-                data-lenses={lenses || undefined}
+                data-lenses={lenses}
                 className="relative grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3"
               >
-                <span
-                  aria-hidden="true"
-                  className="lens-rule absolute inset-x-0 top-0 h-px bg-rule"
-                />
+                <span aria-hidden="true" className="lens-rule absolute inset-x-0 top-0 h-px" />
                 <dt className="text-[0.9375rem] text-paper-3">{label}</dt>
                 <dd className="font-mono text-[0.875rem] leading-snug text-paper">{value}</dd>
               </div>

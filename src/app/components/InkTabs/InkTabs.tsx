@@ -80,7 +80,8 @@ export default function InkTabs() {
         id="ink-panel"
         role="tabpanel"
         aria-labelledby={`ink-${lens.id}`}
-        aria-live="polite"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: APG tabs pattern focuses a panel that holds no focusable content
+        tabIndex={0}
         className="mt-6 min-h-[11.5rem]"
       >
         <div key={lens.id} className="print-in">
